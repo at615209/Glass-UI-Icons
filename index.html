@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-color: #000;
+            --transition-speed: 0.4s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 60px;
+        }
+
+        /* Base Icon Style */
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .icon-box:hover {
+            transform: scale(1.15);
+        }
+
+        /* Shared Glass Effect */
+        .glass {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-speed) ease;
+        }
+
+        /* 1. Purple Flower (Top Left) */
+        .flower .glass {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border-color: rgba(180, 100, 255, 0.4);
+            box-shadow: 0 0 15px rgba(180, 100, 255, 0.2);
+        }
+        .flower .p1 { transform: translate(-10px, -10px); }
+        .flower .p2 { transform: translate(10px, -10px); }
+        .flower .p3 { transform: translate(-10px, 10px); }
+        .flower .p4 { transform: translate(10px, 10px); }
+        
+        .flower:hover .glass {
+            background: rgba(180, 100, 255, 0.2);
+            box-shadow: 0 0 25px rgba(180, 100, 255, 0.6);
+            transform: translate(0, 0) rotate(90deg);
+        }
+
+        /* 2. Blue Orbit (Top Middle) */
+        .orbit .glass {
+            width: 60px;
+            height: 30px;
+            border-radius: 50%;
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+        .orbit .o1 { transform: rotate(45deg); }
+        .orbit .o2 { transform: rotate(-45deg); }
+
+        .orbit:hover .glass {
+            border-color: #6496ff;
+            box-shadow: 0 0 20px #6496ff;
+            height: 60px;
+        }
+
+        /* 3. Chat Bubbles (Top Right) */
+        .chat .glass {
+            width: 45px;
+            height: 35px;
+            border-radius: 8px;
+            border-color: rgba(0, 150, 255, 0.5);
+        }
+        .chat .c1 { transform: translate(-10px, -10px); }
+        .chat .c2 { transform: translate(10px, 10px); background: rgba(0, 150, 255, 0.1); }
+
+        .chat:hover .c1 { transform: translate(0, -15px); background: rgba(0, 150, 255, 0.3); }
+        .chat:hover .c2 { transform: translate(0, 15px); }
+
+        /* 4. Green Target (Middle Left) */
+        .target .glass {
+            border-radius: 50%;
+            border-color: #00ff88;
+        }
+        .target .t1 { width: 60px; height: 60px; }
+        .target .t2 { width: 30px; height: 30px; }
+        .target .t3 { width: 8px; height: 8px; background: #00ff88; }
+
+        .target:hover .t1 { box-shadow: inset 0 0 20px #00ff88; }
+        .target:hover .t3 { transform: scale(2); box-shadow: 0 0 15px #00ff88; }
+
+        /* 5. Pie Chart (Middle Middle) */
+        .pie .glass {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(#00ff88 0% 20%, transparent 20% 100%);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .pie:hover .glass {
+            background: conic-gradient(#00ff88 0% 60%, transparent 60% 100%);
+            transform: rotate(180deg);
+        }
+
+        /* 6. Orange Layers (Middle Right) */
+        .layers .glass {
+            width: 50px;
+            height: 15px;
+            border-radius: 5px;
+            border-color: #ff6600;
+        }
+        .layers .l1 { transform: translateY(-15px); }
+        .layers .l2 { transform: translateY(-5px); }
+        .layers .l3 { transform: translateY(5px); }
+        .layers .l4 { transform: translateY(15px); }
+
+        .layers:hover .glass {
+            background: rgba(255, 102, 0, 0.2);
+            width: 60px;
+        }
+
+        /* 7. User (Bottom Left) */
+        .user .u1 { width: 30px; height: 30px; border-radius: 50%; transform: translateY(-15px); border: 2px solid #00d4ff; }
+        .user .u2 { width: 50px; height: 30px; border-radius: 20px 20px 10px 10px; transform: translateY(15px); border: 2px solid #00d4ff; }
+
+        .user:hover .u1 { background: #00d4ff; transform: translateY(-20px); }
+
+        /* 8. Wallet (Bottom Middle) */
+        .wallet .glass {
+            width: 50px;
+            height: 45px;
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+            overflow: hidden;
+        }
+        .wallet .glass::after {
+            content: '';
+            position: absolute;
+            top: 0; width: 100%; height: 15px;
+            border-bottom: 2px solid #ff00ff;
+        }
+
+        .wallet:hover .glass {
+            box-shadow: 0 0 20px #ff00ff;
+            background: rgba(255, 0, 255, 0.1);
+        }
+
+        /* 9. Bookmark (Bottom Right) */
+        .bookmark .glass {
+            width: 40px;
+            height: 60px;
+            border-radius: 5px 5px 20px 20px;
+            border: 2px solid #ccff00;
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+        }
+        .bookmark .inner {
+            width: 15px; height: 15px; border-radius: 50%; border: 2px solid #ccff00;
+        }
+
+        .bookmark:hover .glass {
+            background: #ccff00;
+        }
+        .bookmark:hover .inner {
+            border-color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        <div class="icon-box flower">
+            <div class="glass p1"></div><div class="glass p2"></div>
+            <div class="glass p3"></div><div class="glass p4"></div>
+        </div>
+
+        <div class="icon-box orbit">
+            <div class="glass o1"></div><div class="glass o2"></div>
+        </div>
+
+        <div class="icon-box chat">
+            <div class="glass c1"></div><div class="glass c2"></div>
+        </div>
+
+        <div class="icon-box target">
+            <div class="glass t1"></div><div class="glass t2"></div>
+            <div class="glass t3"></div>
+        </div>
+
+        <div class="icon-box pie">
+            <div class="glass"></div>
+        </div>
+
+        <div class="icon-box layers">
+            <div class="glass l1"></div><div class="glass l2"></div>
+            <div class="glass l3"></div><div class="glass l4"></div>
+        </div>
+
+        <div class="icon-box user">
+            <div class="glass u1"></div><div class="glass u2"></div>
+        </div>
+
+        <div class="icon-box wallet">
+            <div class="glass"></div>
+        </div>
+
+        <div class="icon-box bookmark">
+            <div class="glass"><div class="inner"></div></div>
+        </div>
+    </div>
+
+</body>
+</html>
